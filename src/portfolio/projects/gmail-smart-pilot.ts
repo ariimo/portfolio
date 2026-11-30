@@ -6,8 +6,8 @@ export const gmailSmartPilot: Project = {
   category: "work",
   description: "고객 이메일을 분류하고 답장 초안을 써 주는 Gmail Add-on",
   image: thumbnail,
-  role: "Parsonex · 1인 개발",
-  period: "May 2026 –",
+  role: "Parsonex 인턴십 · 개인 설계 및 개발",
+  period: "May 2026 – Jun. 2026",
   stack: [
     "Google Apps Script (CardService)",
     "clasp",
@@ -21,32 +21,20 @@ export const gmailSmartPilot: Project = {
   ],
   sections: [
     {
-      title: "프로젝트 개요",
+      title: "문제와 해결",
       blocks: [
         {
           type: "text",
-          text: "재무 상담사가 Gmail에서 고객 이메일을 열면 AI가 중요도를 분류하고, 답장 초안을 작성해 주는 Gmail Add-on입니다.",
+          text: "재무 상담사(Representative, 이하 rep)는 고객의 다양한 이메일을 직접 확인하고 답변해야 했습니다. 단순한 정보 요청부터 비서에게 위임할 수 있는 문의, 전문적인 재무 상담까지 이메일마다 처리 방식이 달랐습니다. 이메일을 하나씩 읽고 중요도를 판단한 뒤 답장을 작성하거나 담당자를 지정하는 **반복적인 업무가 주요 병목**이었습니다.",
         },
         {
           type: "text",
-          text: "재무 상담사의 이메일 업무를 자동화하기 위해 Gmail Add-on 기반 AI 어시스턴트를 개발했습니다. 이메일의 중요도와 업무 유형에 따라 모델 실행 경로를 분리하고, 상황에 맞는 답장 초안을 생성합니다. 또한 사용자 피드백을 활용한 문체 개인화와 분류 개선 기능, 그리고 민감정보 유출 탐지와 규정 기반 검토 등 금융 업무 환경을 고려한 안전장치를 구현했습니다.",
+          text: "이를 해결하기 위해 Gmail Add-on 기반 AI 어시스턴트인 **Gmail Smart Pilot**을 독립적으로 기획하고 개발했습니다.",
         },
         {
           type: "text",
-          text: "혼자 진행했고, 5월 말 데모 이후 받은 피드백을 반영해 배포했습니다.",
+          text: "이메일 자동 분류, AI 답장 초안 생성, 담당자 위임 기능을 제공하며, rep의 실제 행동을 피드백으로 수집해 개인화와 품질 개선에 활용하도록 설계했습니다.",
         },
-        {type: "heading", text: "동작 흐름"},
-        {
-          type: "list",
-          ordered: true,
-          items: [
-            "rep이 이메일을 열면 사이드바가 자동으로 이메일을 분류합니다 (Focus / Delegate / Low).",
-            "버튼 한 번으로 답장 초안을 생성합니다.",
-            "“더 짧게”, “더 격식 있게” 같은 지시로 수정하거나, 동료에게 위임(forward)할 수 있습니다.",
-            "rep이 초안으로 한 행동(그대로 발송 / 수정 후 발송 / 폐기 / 위임)이 피드백으로 기록되어 이후 품질 개선에 쓰입니다.",
-          ],
-        },
-        {type: "heading", text: "아키텍처"},
         {
           type: "flow",
           stages: [
@@ -83,74 +71,122 @@ export const gmailSmartPilot: Project = {
     {
       title: "핵심 기능",
       blocks: [
-        {type: "heading", text: "1. 시나리오 기반 모델 라우팅 + 초안 생성"},
+        {type: "heading", text: "1. 이메일 자동 분류 및 담당자 위임"},
+        {
+          type: "text",
+          text: "이메일의 제목, 발신자, 본문과 고객 DB 조회 결과(고객 여부, 가입 시점, RIA 고객 여부)를 바탕으로 이메일을 세 가지 유형으로 분류합니다.",
+        },
         {
           type: "list",
           items: [
-            {
-              text: "분류기가 이메일을 두 시나리오로 나눕니다.",
-              items: [
-                "**A (일반 응대)**: 문서 안내, 정보 제공 → Claude Haiku 4.5를 Bedrock으로 직접 호출합니다 (빠르고 저렴).",
-                "**B (전문 의견 필요)**: 투자 전략, 은퇴 설계 → AI-Assistant Lambda를 호출합니다. 이 Lambda가 사내 시스템 프롬프트와 페르소나를 DB에서 불러오고, rep 역할에 맞게 지시문을 필터링합니다. 고객의 재무 프로필(순자산, 소득, 세율)을 톤 보정용 컨텍스트로 함께 줍니다.",
-              ],
-            },
-            "초안에는 서명을 넣지 않습니다. rep이 “Use Draft”를 누르면 Gmail이 본인 서명을 자동으로 붙입니다.",
+            "**Focus**: rep의 직접적인 검토와 응대가 필요한 이메일",
+            "**Delegate**: 동료에게 위임할 수 있는 이메일",
+            "**Low**: 우선순위가 낮은 이메일",
+          ],
+        },
+        {
+          type: "text",
+          text: "분류 결과는 JSON(`label`, `scenario`, `confidence`)으로 받아 사이드바에 색상 라벨로 보여 줍니다. 담당자별 위임 기준(`delegate_instructions`)은 별도 설정으로 관리해 개인의 업무 방식에 맞게 분류할 수 있도록 했습니다.",
+        },
+
+        {type: "heading", text: "2. 시나리오 기반 LLM 라우팅 및 답장 초안 생성"},
+        {type: "text", text: "이메일의 성격에 따라 서로 다른 모델과 생성 파이프라인을 사용하도록 설계했습니다."},
+        {
+          type: "list",
+          items: [
+            "**일반 응대**: Claude Haiku 4.5를 AWS Bedrock으로 호출해 빠르고 경제적으로 초안 생성",
+            "**전문 의견 필요**: 사내 AI-Assistant Lambda를 호출해 rep별 페르소나와 고객의 재무 프로필(순자산, 소득, 세율)을 반영한 초안 생성",
+            "초안에는 서명을 넣지 않고, Gmail이 rep 본인의 서명을 붙이도록 했습니다.",
           ],
         },
 
-        {type: "heading", text: "2. 이메일 자동 분류 (Focus / Delegate / Low)"},
+        {type: "heading", text: "3. AI 초안 수정 및 위임 UI"},
+        {
+          type: "text",
+          text: "Google Apps Script `CardService` 기반 Gmail Add-on으로 설정, 분류 결과, 초안, 위임 선택, 홈 카드를 구현했습니다.",
+        },
         {
           type: "list",
           items: [
-            "**문제**: 하루에 쏟아지는 이메일 중 rep이 직접 봐야 할 것과 위임·무시할 것을 구분하는 데 시간이 듭니다.",
-            "**해결**: 이메일 제목, 발신자, 본문 일부와 고객 DB 조회 결과(고객 여부, 가입 시점, RIA 고객 여부)를 Claude Haiku에 넘겨 JSON(`label`, `scenario`, `confidence`)으로 분류합니다. 사이드바에서 색상 라벨(Focus 빨강 / Delegate 노랑 / Low 회색)로 보여 줍니다.",
-            "**포인트**: 위임 기준은 rep마다 다르게 설정할 수 있습니다(`delegate_instructions`). 같은 “위임 가능한 업무”라도 rep마다 범위가 다르기 때문입니다.",
+            "이메일 분류 결과 확인",
+            "답장 초안 생성 및 수정(단어 수 표시, Edit & Send)",
+            "Shorter / More Formal 원클릭 수정",
+            "다중 담당자 선택 및 위임",
+            "API URL·Key는 Script Properties로, rep별 설정은 User Properties로 분리해 관리",
           ],
         },
 
-        {type: "heading", text: "3. 초안 수정 · 위임 · 피드백 UI (Gmail Add-on)"},
+        {type: "heading", text: "4. 사용자 행동 기반 피드백 루프"},
+        {type: "text", text: "rep의 초안 사용 행동을 네 가지 유형으로 기록합니다."},
+        {type: "code", text: "sent_as_is / sent_edited / discarded / delegated"},
+        {type: "text", text: "수집한 행동 데이터를 이후 생성 및 분류 과정에 반영하도록 구현했습니다."},
         {
           type: "list",
           items: [
-            "Apps Script `CardService`로 설정 / 분류 결과 / 초안 / 위임 선택 / 홈 카드를 구현했습니다.",
-            "초안 카드에서 한 번에 처리할 수 있습니다: 단어 수 표시, 더 짧게 / 더 격식 있게(revise), Edit & Send, 동료에게 위임(forward), 피드백 버튼.",
-            "시스템 자격증명(API URL/Key)은 Script Properties로 공용 관리하고, rep별 설정(이름, 이메일, 위임 대상)은 User Properties로 분리했습니다.",
+            "**문체 개인화**: 승인된 답장의 최근 사례(최대 3개)를 Few-shot 예시로 활용하고, 폐기된 초안을 부정적 예시로 반영합니다. 다른 고객의 사실이 섞이지 않도록 “STYLE ONLY”로 명시했습니다.",
+            "**분류 개선**: 예측 결과와 실제 rep의 행동이 다른 사례를 추출해 분류 프롬프트에 교정 예시로 활용합니다.",
           ],
         },
 
-        {type: "heading", text: "4. 피드백 루프를 통한 개인화와 분류 정확도 개선"},
+        {type: "heading", text: "5. 안전성 및 컴플라이언스 가드레일"},
+        {type: "text", text: "금융 업무 특성을 고려해 초안 생성 이후 별도의 검증 단계를 구현했습니다."},
         {
           type: "list",
           items: [
-            "rep의 행동 4가지(`sent_as_is` / `sent_edited` / `discarded` / `delegated`)를 기록합니다.",
-            "**문체 학습**: rep이 승인한 최근 답장 최대 3개를 few-shot 예시로 초안 프롬프트에 주입해 rep의 톤을 따라가게 합니다. 폐기된 초안은 지양할 예시로 1개 넣습니다. 다른 고객의 사실이나 수치가 섞이지 않도록 “STYLE ONLY”로 명시했습니다.",
-            "**분류 학습**: 예측과 rep의 실제 행동을 비교해, 최근 오분류 사례를 분류 프롬프트에 few-shot 교정으로 다시 넣습니다.",
-          ],
-        },
-
-        {type: "heading", text: "5. 발송 전 안전·컴플라이언스 가드레일"},
-        {
-          type: "list",
-          items: [
-            "**프롬프트 주입 방어**: 외부 이메일을 신뢰할 수 없는 데이터로 취급하고, 생성된 초안에서 송금·계좌번호·자격증명 요청·수익자 변경·의심 URL을 정규식으로 탐지해 rep에게 경고합니다.",
-            "**PII 유출 방지**: 고객의 순자산·소득·세율이 초안에 새는지 정규식으로 판단합니다. `$1.2M`, `1,200,000`, `1.2 million` 같은 표기 변형까지 탐지합니다. 민감한 정보가 포함되면 프롬프트로 1회 재생성하고, 그래도 새면 `[redacted]`로 치환해 표기합니다.",
-            "**FINRA/SEC 컴플라이언스 검토**: FINRA 2210, SEC Marketing Rule, 회사 WSP를 코드로 정의한 규칙 10개로 초안을 검토합니다. 위반 소견이 있으면 rep이 명시적으로 확인해야 발송을 기록할 수 있고, 확인 내역은 감사 테이블에 남깁니다.",
+            "**Prompt Injection 방어**: 외부 이메일을 신뢰할 수 없는 데이터로 취급",
+            "**위험 요소 탐지**: 계좌번호, 송금 요청, 의심 URL 등을 찾아 rep에게 경고",
+            "**민감정보 유출 방지**: 고객의 순자산·소득·세율이 초안에 포함되면 1회 재생성하고, 그래도 남으면 `[redacted]`로 치환",
+            "**규정 검토**: FINRA 2210, SEC Marketing Rule 및 사내 WSP 기반 규칙으로 초안을 검토하고, 위반 소견은 rep의 확인을 받도록 처리",
+            "**감사 로그**: 검토 및 확인 내역 기록",
           ],
         },
       ],
     },
     {
-      title: "기여 항목",
+      title: "사용자 피드백과 개선",
       blocks: [
         {
-          type: "list",
-          items: [
-            "Google Apps Script 기반 Gmail Add-on 전체 설계 및 개발 (UI, OAuth, 설정, 초안 수정·위임·피드백 기능)",
-            "이메일 분류·초안 생성·시나리오별 모델 라우팅 및 Bedrock 호출 백엔드 구현",
-            "rep별 위임 규칙 및 사용자 피드백 기반 문체 개인화·분류 개선 시스템 개발",
-            "프롬프트 인젝션 방어, 민감정보 유출 탐지·마스킹, FINRA/SEC 규정 기반 컴플라이언스 검증 구현",
-            "데모 피드백 기반 UI·프롬프트 개선, 테스트 및 배포 환경 정비",
+          type: "text",
+          text: "실제 **재무 상담사 4명**을 대상으로 베타테스트를 진행하며, 사용자별 업무 방식과 AI 기능 사용 과정에서 발견된 불편 사항을 수집했습니다. 피드백을 바탕으로 위임 및 답장 작성 경험을 개선했습니다.",
+        },
+        {
+          type: "table",
+          columns: ["사용자 피드백", "개선 사항"],
+          rows: [
+            ["담당자마다 위임 기준이 다름", "rep별 위임 기준을 DB 설정으로 분리"],
+            ["여러 담당자에게 위임하고 싶음", "다중 위임 대상 선택 UI 추가"],
+            ["초안 생성 없이 바로 위임하고 싶음", "분류 카드에서 즉시 위임 가능하도록 개선"],
+            ["AI 문체가 실제 사용자와 다름", "프롬프트 개선 및 원클릭 문체 수정 기능 추가"],
+            ["서명이 잘못 삽입됨", "Gmail 기본 서명을 활용하도록 변경"],
           ],
+        },
+        {
+          type: "text",
+          text: "이 과정에서 AI 초안 생성뿐 아니라 담당자 지정과 위임 과정도 사용자의 업무 흐름에 맞게 간소화하는 데 집중했습니다.",
+        },
+      ],
+    },
+    {
+      title: "결과",
+      blocks: [
+        {
+          type: "stats",
+          items: [
+            {value: "4명", label: "베타테스트 재무 상담사"},
+            {value: "741", label: "처리한 이메일(건)"},
+            {value: "72", label: "생성한 AI 답장 초안(건)"},
+            {value: "93%", label: "이메일 분류 평균 신뢰도"},
+          ],
+        },
+        {type: "text", text: "초안 수정 후 발송 24건, 폐기 15건, 위임 8건의 사용자 행동을 기록했습니다."},
+        {type: "heading", text: "유료 구독 기능으로 상품화 결정"},
+        {
+          type: "text",
+          text: "모든 수신 이메일을 대상으로 분류를 수행하는 특성상 지속적인 LLM 호출에 따른 토큰 비용이 발생했습니다. 이에 팀에서는 해당 기능을 **유료 구독 기능**으로 제공하기로 결정했습니다.",
+        },
+        {
+          type: "text",
+          text: "인턴십 종료로 추가 사용자 확보 및 장기 사용 데이터 수집에는 참여하지 못했지만, 베타테스터 4명 모두 개선된 기능을 계속 사용하고 싶다는 긍정적인 의사를 밝혔습니다.",
         },
       ],
     },
