@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import styles from './SectionHeader.module.css'
 
 type Props = {
@@ -12,7 +13,7 @@ type Props = {
 
 export default function SectionHeader({ children, width, letterSpacing = 10.6614, light }: Props) {
   return (
-    <h2 className={`${styles.header} ${light ? styles.light : ''}`} style={{ width, letterSpacing }}>
+    <h2 className={`${styles.header} ${light ? styles.light : ''}`} style={{ '--header-width': `${width}px`, letterSpacing } as CSSProperties}>
       {children}
     </h2>
   )

@@ -96,3 +96,65 @@
   font-size: 19px;
   line-height: 1.6;
 }
+
+/* Fluid layout: photo on top, the introduction below it on the grey panel. */
+@media (max-width: 1199px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding-top: var(--navbar-height);
+    background: var(--color-hero);
+  }
+
+  .photoFrame {
+    position: relative;
+    inset: auto;
+    flex: none;
+    /* Tall on a portrait screen, but never so tall that the name falls below the fold. */
+    height: clamp(260px, min(58vw, 58vh), 560px);
+    clip-path: none;
+  }
+
+  .photoFrame::after {
+    display: none;
+  }
+
+  .intro {
+    position: static;
+    padding: 44px 24px 64px;
+  }
+
+  .greeting {
+    font-size: clamp(24px, 4.4vw, 40px);
+  }
+
+  .name {
+    margin-top: 18px;
+    font-size: clamp(48px, 12vw, 80px);
+  }
+
+  .role {
+    font-size: clamp(18px, 3.2vw, 25px);
+  }
+
+  .statement {
+    width: 100%;
+    max-width: 540px;
+    margin-top: 40px;
+  }
+
+  .statement strong {
+    font-size: clamp(20px, 3.6vw, 25px);
+  }
+
+  .statement span {
+    font-size: clamp(16px, 2.6vw, 19px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .intro {
+    padding-inline: max(40px, calc(50% - 360px));
+  }
+}

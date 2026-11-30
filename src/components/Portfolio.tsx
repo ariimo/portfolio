@@ -46,7 +46,7 @@ export default function Portfolio() {
                   src={project.image}
                   alt=""
                   fill
-                  sizes="34vw"
+                  sizes="(max-width: 599px) 100vw, (max-width: 1199px) 50vw, 34vw"
                 />
                 <span className={styles.details}>
                   <span className={styles.tags}>{portfolio.categoryLabels[project.category]}</span>

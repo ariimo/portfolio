@@ -9,6 +9,8 @@ const SCROLL_THRESHOLD = 60
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  // Menu of the phone layout; the desktop layout always shows its links.
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > SCROLL_THRESHOLD)
@@ -18,10 +20,25 @@ export default function Navbar() {
   }, [])
 
   return (
-    <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
-      <nav className={styles.nav}>
+    <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ''} ${open ? styles.open : ''}`}>
+      <a className={styles.brand} href="#top" onClick={() => setOpen(false)}>
+        ariimo
+      </a>
+      <button
+        type="button"
+        className={styles.toggle}
+        aria-label="Menu"
+        aria-expanded={open}
+        aria-controls="site-menu"
+        onClick={() => setOpen((value) => !value)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+      <nav className={styles.nav} id="site-menu">
         {navLinks.map((link) => (
-          <a key={link.href} className={styles.link} href={link.href}>
+          <a key={link.href} className={styles.link} href={link.href} onClick={() => setOpen(false)}>
             {link.label}
           </a>
         ))}
