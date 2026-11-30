@@ -148,6 +148,7 @@ export const about: {
           name: "NovaLink",
           period: "Sep. 2025 – Dec. 2025",
           role: "Backend Engineer Intern",
+          notes: ["Kotlin · Spring Boot"],
           highlights: ["쉽차장 서비스 개발", "사내 ERP 및 Slack Bot 개발"],
           website: {
             label: "novalink.co.kr",
