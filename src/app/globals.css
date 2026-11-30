@@ -69,8 +69,24 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+ * Wide windows (desktop): the whole page is scaled like the 1920px design.
+ * Narrower windows (tablet, phone): no scaling; each component switches to a
+ * fluid layout in its own `@media (max-width: 1199px)` block.
+ */
+@media (min-width: 1200px) {
+  body {
+    zoom: var(--page-scale);
+  }
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --navbar-height: 56px;
+  }
+}
+
 body {
-  zoom: var(--page-scale);
   margin: 0;
   background: var(--color-white);
   color: var(--color-black);

@@ -2,6 +2,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  width: var(--header-width);
   height: 107px;
   margin: 0 auto;
   border: 8px solid var(--color-black);
@@ -16,4 +17,15 @@
 .light {
   border-color: var(--color-white);
   color: var(--color-white);
+}
+
+@media (max-width: 1199px) {
+  .header {
+    width: min(var(--header-width), calc(100% - 48px));
+    height: 76px;
+    border-width: 6px;
+    font-size: clamp(20px, 5vw, 30px);
+    /* The letter spacing set inline is sized for the desktop width. */
+    letter-spacing: 0.25em !important;
+  }
 }

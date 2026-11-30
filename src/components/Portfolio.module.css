@@ -172,3 +172,56 @@
   line-height: 70px;
   text-align: center;
 }
+
+@media (max-width: 1199px) {
+  .banner {
+    height: 220px;
+    padding-top: 72px;
+  }
+
+  .filters {
+    grid-template-columns: repeat(3, 1fr);
+    width: calc(100% - 48px);
+    max-width: 587px;
+    margin-top: 24px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 24px;
+  }
+
+  .footnote {
+    height: auto;
+    padding: 24px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+
+/* Touch screens have no hover: show the project name on the thumbnail instead. */
+@media (hover: none) {
+  .details {
+    justify-content: flex-end;
+    padding: 0 16px 16px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0) 60%);
+    opacity: 1;
+  }
+
+  .title {
+    margin-top: 6px;
+    font-size: 18px;
+    letter-spacing: 3px;
+  }
+
+  .description,
+  .more {
+    display: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

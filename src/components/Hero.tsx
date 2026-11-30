@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section className={styles.hero} id="top">
       <div className={styles.photoFrame}>
-        <Image className={styles.photo} src={profile.photo} alt={profile.name} fill sizes="60vw" preload />
+        <Image className={styles.photo} src={profile.photo} alt={profile.name} fill sizes="(max-width: 1199px) 100vw, 60vw" preload />
       </div>
 
       <div className={styles.intro}>

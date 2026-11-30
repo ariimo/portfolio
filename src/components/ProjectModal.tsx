@@ -55,7 +55,7 @@ export default function ProjectModal({ project, onClose }: Props) {
               src={project.image}
               alt=""
               fill
-              sizes="55vw"
+              sizes="(max-width: 1199px) 100vw, 55vw"
             />
           </div>
 

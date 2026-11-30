@@ -692,3 +692,85 @@
   font-family: var(--mono);
   font-size: 11.5px;
 }
+
+@media (max-width: 767px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat:nth-child(2n + 1) {
+    border-left: 0;
+  }
+
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--hairline);
+  }
+
+  /* Screenshots stack instead of shrinking to thumbnails. */
+  .images {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .imagesPortrait {
+    max-width: 320px;
+  }
+
+  .barRow {
+    grid-template-columns: 1fr;
+    row-gap: 6px;
+  }
+
+  .barLabel {
+    text-align: left;
+  }
+
+  /* One card per row: source, transform and target stacked. */
+  .mappingHead {
+    display: none;
+  }
+
+  .mappingRow {
+    grid-template-columns: 1fr;
+    row-gap: 6px;
+  }
+
+  .field {
+    padding-left: 0;
+  }
+
+  /* Flow rows wrap their steps. */
+  .steps,
+  .branches {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .step {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .arrow-right {
+    transform: rotate(90deg);
+    margin: 2px auto;
+  }
+
+  .loose .node {
+    min-width: 0;
+  }
+
+  .via {
+    position: static;
+    margin: 2px 0 0 8px;
+    transform: none;
+    white-space: normal;
+  }
+
+  .branch::before {
+    display: none;
+  }
+
+  .group {
+    padding: 12px;
+  }
+}

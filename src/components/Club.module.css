@@ -62,3 +62,31 @@
   font-weight: 700;
   letter-spacing: 3px;
 }
+
+@media (max-width: 1199px) {
+  .club {
+    padding: 64px 0 72px;
+  }
+
+  .inner {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+    width: calc(100% - 48px);
+    max-width: 760px;
+  }
+
+  .lead {
+    margin: 0;
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 599px) {
+  .principles {
+    grid-template-columns: 1fr;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+}

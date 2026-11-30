@@ -78,3 +78,126 @@
   width: auto;
   height: 20px;
 }
+
+/* The brand mark and the menu button belong to the fluid layout only. */
+.brand,
+.toggle {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  .navbar {
+    background: var(--color-navbar);
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .brand {
+    position: absolute;
+    top: 0;
+    left: 24px;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .nav,
+  .scrolled .nav {
+    top: 0;
+    right: 12px;
+    height: 100%;
+  }
+
+  .link {
+    width: auto;
+    height: 100%;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+
+  .socials {
+    margin-left: 12px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .toggle {
+    position: absolute;
+    top: 0;
+    right: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 48px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .toggle span {
+    width: 22px;
+    height: 2px;
+    background: var(--color-white);
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .open .toggle span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .open .toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .open .toggle span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Links drop down from the bar. */
+  .nav,
+  .scrolled .nav {
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 4px 24px 20px;
+    background: var(--color-navbar);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .open .nav {
+    display: flex;
+  }
+
+  .link {
+    justify-content: flex-start;
+    height: 52px;
+    padding: 0;
+    font-size: 17px;
+  }
+
+  .socials {
+    margin: 8px 0 0;
+    gap: 24px;
+  }
+
+  .social img {
+    height: 22px;
+  }
+}

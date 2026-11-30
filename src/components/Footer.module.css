@@ -61,3 +61,16 @@
 .copyright strong {
   font-weight: 700;
 }
+
+@media (max-width: 1199px) {
+  .footer {
+    height: auto;
+    padding: 56px 24px 48px;
+  }
+
+  .copyright {
+    margin-top: 36px;
+    font-size: 15px;
+    text-align: center;
+  }
+}
