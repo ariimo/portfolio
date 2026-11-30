@@ -173,6 +173,107 @@
   text-align: center;
 }
 
+/* /nw: two wider columns, with each project described under its thumbnail instead of on hover. */
+.grid.captionedGrid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.captionedCard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  line-height: normal;
+  text-align: left;
+  cursor: pointer;
+}
+
+.media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 640 / 401;
+  overflow: hidden;
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px 48px 48px;
+  /* Korean text: break lines between words, not inside them. */
+  word-break: keep-all;
+}
+
+.captionTag {
+  color: var(--color-filter-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.captionTitle {
+  margin-top: 10px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.captionText {
+  margin-top: 12px;
+  color: var(--color-offwhite);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.captionMore {
+  margin-top: 20px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid currentColor;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.14px;
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
+}
+
+.captionedCard:hover .captionMore,
+.captionedCard:focus-visible .captionMore {
+  opacity: 1;
+}
+
+@media (max-width: 1199px) {
+  .caption {
+    padding: 16px 24px 32px;
+  }
+
+  .captionTag,
+  .captionMore {
+    font-size: 11px;
+  }
+
+  .captionTitle {
+    margin-top: 6px;
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
+  .captionText {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .captionMore {
+    margin-top: 14px;
+  }
+}
+
 @media (max-width: 1199px) {
   .banner {
     height: 220px;
@@ -221,7 +322,8 @@
 }
 
 @media (max-width: 599px) {
-  .grid {
+  .grid,
+  .grid.captionedGrid {
     grid-template-columns: 1fr;
   }
 }

@@ -16,6 +16,7 @@ export const locus: Project = {
   title: "Locus",
   category: "project",
   description: "생각이 태어난 장소를 기억하고, 그 생각으로 다시 돌아가게 돕는 공간 기반 기록 서비스",
+  highlight: "Elasticsearch 검색 API · Outbox 동기화 | 30만 건 부하 테스트 p95 7ms",
   image: thumbnail,
   role: "Naver Boost Camp 10 · 해핑팀 5인 · Backend · Infrastructure",
   period: "Aug. 2025 – Feb. 2026",

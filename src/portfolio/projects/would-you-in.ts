@@ -14,6 +14,7 @@ export const wouldYouIn: Project = {
   title: "Would You In",
   category: "project",
   description: "위치 기반으로 주변 행사를 찾고, 큐레이터가 묶어 소개하는 대학생 문화 서비스",
+  highlight: "Java 21 · Spring Boot | 팀 리더 겸 백엔드 개발, 테스트 85개 작성",
   image: thumbnail,
   role: "카카오테크 캠퍼스 2기 Cokaen팀 5인 · 팀 리더 · 기획 · Backend",
   period: "Aug. 2024 – Nov. 2024",

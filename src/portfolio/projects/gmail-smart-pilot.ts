@@ -5,6 +5,7 @@ export const gmailSmartPilot: Project = {
   title: "Gmail Smart Pilot",
   category: "work",
   description: "고객 이메일을 분류하고 답장 초안을 써 주는 Gmail Add-on",
+  highlight: "재무 상담사 4명 베타테스트 | 이메일 741건 처리, 유료 기능으로 상품화 결정",
   image: thumbnail,
   role: "Parsonex 인턴십 · 개인 설계 및 개발",
   period: "May 2026 – Jun. 2026",

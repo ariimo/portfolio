@@ -13,6 +13,10 @@ export type * from "./types";
 
 const projects: Project[] = [formProcessingPlatform, gmailSmartPilot, locus, wouldYouIn, mora];
 
+// The second page (/nw), strongest backend work
+// first. MoRA is left out.
+const nwProjects: Project[] = [locus, formProcessingPlatform, wouldYouIn, gmailSmartPilot];
+
 export const portfolio = {
   title: "PORTFOLIO",
   filters: [
@@ -25,5 +29,6 @@ export const portfolio = {
   // Hint shown on hover, under the description.
   detailsLabel: "VIEW DETAILS",
   projects,
+  nwProjects,
   footnote: "And many more to come!",
 };

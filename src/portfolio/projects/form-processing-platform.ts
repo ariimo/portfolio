@@ -5,6 +5,7 @@ export const formProcessingPlatform: Project = {
   title: "Form Processing Platform",
   category: "work",
   description: "금융 신청서 PDF를 LLM으로 매핑하고, LLM 없이 자동으로 채우는 시스템",
+  highlight: "AWS Lambda · Bedrock | 6개 carrier, 200개 이상 폼의 매핑·작성 파이프라인",
   image: thumbnail,
   role: "Parsonex 인턴십 · 개인 설계 및 개발",
   period: "Apr. 2026 – Jul. 2026",
