@@ -93,6 +93,8 @@ export type Project = {
   category: ProjectCategory;
   // One line shown on hover and under the title of the detail view.
   description: string;
+  // Stack and main result in one line, always visible under the thumbnail on /nw.
+  highlight?: string;
   image: StaticImageData;
   // Flip the thumbnail horizontally.
   mirrored?: boolean;

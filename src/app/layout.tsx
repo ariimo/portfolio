@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
 import { Montserrat, Noto_Sans_KR, Nunito, Open_Sans, Raleway } from 'next/font/google'
 import type { ReactNode } from 'react'
@@ -26,7 +27,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={fontVariables}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Page views for Vercel Web Analytics, which must also be enabled in the dashboard. */}
+        <Analytics />
+      </body>
     </html>
   )
 }

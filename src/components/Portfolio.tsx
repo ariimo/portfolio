@@ -9,10 +9,16 @@ import styles from './Portfolio.module.css'
 
 type Filter = 'all' | ProjectCategory
 
-export default function Portfolio() {
+type Props = {
+  /** Show the /nw selection, with the title and highlight of each project under its thumbnail. */
+  nw?: boolean
+}
+
+export default function Portfolio({ nw = false }: Props) {
   const [filter, setFilter] = useState<Filter>('all')
   // Project shown in the detail view, if any.
   const [opened, setOpened] = useState<Project | null>(null)
+  const projects = nw ? portfolio.nwProjects : portfolio.projects
 
   return (
     <section className={styles.portfolio} id="portfolio">
@@ -36,18 +42,40 @@ export default function Portfolio() {
         ))}
       </div>
 
-      <ul className={styles.grid}>
-        {portfolio.projects.map((project, index) =>
-          filter === 'all' || project.category === filter ? (
+      <ul className={`${styles.grid} ${nw ? styles.captionedGrid : ''}`}>
+        {projects.map((project, index) => {
+          if (filter !== 'all' && project.category !== filter) return null
+
+          const thumbnail = (
+            <Image
+              className={`${styles.thumbnail} ${project.mirrored ? styles.mirrored : ''}`}
+              src={project.image}
+              alt=""
+              fill
+              sizes={
+                nw
+                  ? '(max-width: 599px) 100vw, 50vw'
+                  : '(max-width: 599px) 100vw, (max-width: 1199px) 50vw, 34vw'
+              }
+            />
+          )
+
+          return nw ? (
+            <li key={index}>
+              <button type="button" className={styles.captionedCard} onClick={() => setOpened(project)}>
+                <span className={styles.media}>{thumbnail}</span>
+                <span className={styles.caption}>
+                  <span className={styles.captionTag}>{portfolio.categoryLabels[project.category]}</span>
+                  <span className={styles.captionTitle}>{project.title}</span>
+                  <span className={styles.captionText}>{project.highlight ?? project.description}</span>
+                  <span className={styles.captionMore}>{portfolio.detailsLabel}</span>
+                </span>
+              </button>
+            </li>
+          ) : (
             <li key={index} className={styles.project}>
               <button type="button" className={styles.card} onClick={() => setOpened(project)}>
-                <Image
-                  className={`${styles.thumbnail} ${project.mirrored ? styles.mirrored : ''}`}
-                  src={project.image}
-                  alt=""
-                  fill
-                  sizes="(max-width: 599px) 100vw, (max-width: 1199px) 50vw, 34vw"
-                />
+                {thumbnail}
                 <span className={styles.details}>
                   <span className={styles.tags}>{portfolio.categoryLabels[project.category]}</span>
                   <span className={styles.title}>{project.title}</span>
@@ -56,8 +84,8 @@ export default function Portfolio() {
                 </span>
               </button>
             </li>
-          ) : null,
-        )}
+          )
+        })}
       </ul>
 
       <p className={styles.footnote}>{portfolio.footnote}</p>
