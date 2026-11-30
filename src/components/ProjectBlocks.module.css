@@ -694,6 +694,16 @@
 }
 
 @media (max-width: 767px) {
+  /* Tables fit the screen: the first column wraps too. */
+  .table th,
+  .table td {
+    padding: 8px 10px;
+  }
+
+  .table td:first-child {
+    white-space: normal;
+  }
+
   .stats {
     grid-template-columns: repeat(2, 1fr);
   }
