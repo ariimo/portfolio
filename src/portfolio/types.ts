@@ -51,7 +51,10 @@ export type ProjectBlock =
   | {type: "heading"; text: string}
   | {type: "list"; items: ProjectListItem[]; ordered?: boolean}
   // A highlighted statement.
-  | {type: "callout"; label?: string; text: string}
+  // `muted` draws it as a quiet grey note instead of the black box.
+  | {type: "callout"; label?: string; text: string; muted?: boolean}
+  // A conclusion line: an arrow followed by slightly larger bold text, no box.
+  | {type: "takeaway"; text: string}
   // A row of big numbers.
   | {type: "stats"; items: {value: string; label: string}[]}
   // A small comparison table: `columns` is the header row, `rows` the body.

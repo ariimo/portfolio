@@ -325,12 +325,21 @@ export default function ProjectBlocks({ blocks }: { blocks: ProjectBlock[] }) {
             return <List key={index} items={block.items} ordered={block.ordered} />
           case 'callout':
             return (
-              <div key={index} className={styles.callout}>
+              <div key={index} className={`${styles.callout} ${block.muted ? styles.calloutMuted : ''}`}>
                 {block.label && <p className={styles.calloutLabel}>{block.label}</p>}
                 <p className={styles.calloutText}>
                   <Rich text={block.text} />
                 </p>
               </div>
+            )
+          case 'takeaway':
+            return (
+              <p key={index} className={styles.takeaway}>
+                <span className={styles.takeawayArrow} aria-hidden="true">
+                  →
+                </span>
+                <Rich text={block.text} />
+              </p>
             )
           case 'stats':
             return (
