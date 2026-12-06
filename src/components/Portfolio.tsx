@@ -12,13 +12,15 @@ type Filter = 'all' | ProjectCategory
 type Props = {
   /** Show the /nw selection, with the title and highlight of each project under its thumbnail. */
   nw?: boolean
+  /** Projects to list, in order. Defaults to the /nw selection when `nw` is set, else all projects. */
+  projects?: Project[]
 }
 
-export default function Portfolio({ nw = false }: Props) {
+export default function Portfolio({ nw = false, projects: selected }: Props) {
   const [filter, setFilter] = useState<Filter>('all')
   // Project shown in the detail view, if any.
   const [opened, setOpened] = useState<Project | null>(null)
-  const projects = nw ? portfolio.nwProjects : portfolio.projects
+  const projects = selected ?? (nw ? portfolio.nwProjects : portfolio.projects)
 
   return (
     <section className={styles.portfolio} id="portfolio">

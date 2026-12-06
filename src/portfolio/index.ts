@@ -2,6 +2,7 @@
 // Each project has its own file in ./projects. To add one, write the file and
 // list it in `projects` below, in the order it should appear in the grid.
 
+import {edgeMoeRuntime} from "./projects/edge-moe-runtime";
 import {formProcessingPlatform} from "./projects/form-processing-platform";
 import {gmailSmartPilot} from "./projects/gmail-smart-pilot";
 import {locus} from "./projects/locus";
@@ -17,6 +18,11 @@ const projects: Project[] = [formProcessingPlatform, gmailSmartPilot, locus, wou
 // first. MoRA is left out.
 const nwProjects: Project[] = [locus, formProcessingPlatform, wouldYouIn, gmailSmartPilot];
 
+// The third page (/nws), for the search and content understanding team:
+// search first, then the LLM pipeline, the inference runtime research (evaluation
+// and paper-driven design), and the earlier projects. MoRA is left out.
+const nwsProjects: Project[] = [locus, formProcessingPlatform, edgeMoeRuntime, gmailSmartPilot, wouldYouIn];
+
 export const portfolio = {
   title: "PORTFOLIO",
   filters: [
@@ -30,5 +36,6 @@ export const portfolio = {
   detailsLabel: "VIEW DETAILS",
   projects,
   nwProjects,
+  nwsProjects,
   footnote: "And many more to come!",
 };
